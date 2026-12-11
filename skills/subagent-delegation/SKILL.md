@@ -19,10 +19,10 @@ Honor explicit user model choices and governing role or host constraints first. 
 
 | Assigned task | Model | Reasoning effort |
 |---|---|---|
-| Analysis, research, or direction setting | `gpt-6.2-astra` | `medium` |
+| Analysis, research, or direction setting | `gpt-6.3-astra` | `medium` |
 | Design | `gpt-6.2-sol` | `high` |
 | Implementation | `gpt-6-luna` | `max` |
-| Review | `gpt-6.2-astra` | `medium` |
+| Review | `gpt-6.3-astra` | `medium` |
 | Urgent work, including incident investigation and response | `gpt-6.2-sol` | `high` |
 
 Use the urgent-work row when the user explicitly requests urgent handling or the assignment is incident investigation or response. This takes precedence over the ordinary task categories; otherwise select by the assigned task. For implementation, apply these exceptions in order:
