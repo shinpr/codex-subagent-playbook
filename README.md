@@ -6,7 +6,7 @@
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Compatible-blue)](https://developers.openai.com/codex/skills/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Get more completed work out of your Codex subscription. This plugin puts Luna to work on implementation from your design document or work plan, uses Sol for design and Astra for research and review, and cuts unnecessary check-ins with the parent session.
+Delegate work to Codex subagents while keeping the original requirements intact. The parent passes along your sources, waits for results or decisions that need its attention, and checks the finished work against your request.
 
 The plugin contains one Agent Skill. Use it with individual subagents or an existing workflow.
 
@@ -14,7 +14,7 @@ The plugin contains one Agent Skill. Use it with individual subagents or an exis
 
 ## Quick Start
 
-Requires the latest Codex CLI and access to GPT-6.3 Astra, GPT-6.2 Sol, and GPT-6 Luna.
+Requires the latest Codex CLI and access to GPT-6.3 Astra.
 
 Register the marketplace directly from GitHub:
 
@@ -34,38 +34,25 @@ To request the skill explicitly, select `subagent-playbook:subagent-delegation` 
 
 ---
 
-## Model Selection
+## How delegation works
 
-Give Codex your design document or work plan so Luna can handle implementation.
+Small tasks can stay in the main session. When a subagent takes on work, it receives your instructions and any relevant documents by reference or verbatim. The parent identifies which decisions it keeps and leaves the subagent free to choose how to do the work.
 
-| Task | Model | Effort |
-|---|---|---|
-| Analysis, research, and direction setting | Astra | medium |
-| Design | Sol | high |
-| Implementation with a design document or work plan | Luna | max |
-| Implementation without either document | Sol | high |
-| Review | Astra | medium |
-| Urgent work, including incident investigation and response | Astra | medium |
+The subagent works through verification and contacts the parent when it needs a decision or help, or when you request an update. You can change direction while it works.
 
-For web UI appearance changes, also supply a UI specification or mockup to use Luna; otherwise, Codex uses Sol high. Urgent work uses Astra medium regardless of task type. Your explicit model choices and existing host or role constraints take precedence over these defaults.
+Before reporting completion, the parent compares the result and its evidence with your request, including later changes. It follows up on missing requirements and performs any required review. Optional suggestions stay optional.
 
-<details>
-<summary>Background on the defaults</summary>
+## Model and effort
 
-- [Reasoning Effort Is Not a Quality Setting](https://www.norsica.jp/blog/reasoning-effort-is-not-a-quality-setting) compares design, implementation, and review across several configurations, including Sol high and Luna max.
-- [Astra and Sol in Galley: Evaluation Methods and Results](https://www.norsica.jp/resources/astra-effort-evaluation) compares Astra effort levels with Sol high in analysis, implementation, and code review.
+The default model is GPT-6.3 Astra. Your explicit choices and host or role constraints take precedence.
 
-</details>
+| Assigned work | Reasoning effort |
+|---|---|
+| Implementation and review | low |
+| Analysis, research, direction setting, and design | medium |
+| Urgent work, including incident investigation and response | medium |
 
----
-
-## Fewer Check-ins
-
-Each subagent progress message wakes the parent session to process the update and respond.
-
-With this plugin, subagents work through implementation and verification, contacting the parent when they need a decision or help, or when you request an update. The parent waits for those notifications or the completed result. You can change direction while work is running.
-
-Small tasks can stay in the main session when delegation would add more overhead than value. Before reporting completion, Codex checks the results and carries out any required review.
+Urgency takes precedence over task type. The same defaults apply with or without a design document, work plan, or mockup.
 
 ---
 
