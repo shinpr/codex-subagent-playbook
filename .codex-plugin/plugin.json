@@ -1,7 +1,7 @@
 {
   "name": "subagent-playbook",
-  "version": "0.5.1",
-  "description": "Opinionated Codex subagent model selection and delegation through completion.",
+  "version": "0.6.0",
+  "description": "Delegate Codex tasks with the original requirements and verify completed work.",
   "author": {
     "name": "Shinsuke Kagawa"
   },
@@ -10,18 +10,19 @@
     "codex",
     "subagents",
     "delegation",
-    "model-selection"
+    "reasoning-effort"
   ],
   "skills": "./skills/",
   "interface": {
     "displayName": "Subagent Playbook",
-    "shortDescription": "Task-based model selection and completion delegation for Codex",
-    "longDescription": "Choose models and reasoning effort for Codex subagents, then manage delegated work through verification.",
+    "shortDescription": "Delegate work and verify results against your request",
+    "longDescription": "Give Codex subagents the original sources, choose reasoning effort by task, and check completed work with fewer interruptions.",
     "developerName": "Shinsuke Kagawa",
     "category": "Productivity",
     "capabilities": [
-      "Select subagent models and reasoning effort",
-      "Manage delegated work through verification"
+      "Preserve requirements across subagent handoffs",
+      "Choose reasoning effort by task",
+      "Verify results against the original request"
     ],
     "websiteURL": "https://github.com/shinpr/codex-subagent-playbook"
   },

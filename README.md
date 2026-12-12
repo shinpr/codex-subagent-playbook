@@ -6,66 +6,53 @@
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Compatible-blue)](https://developers.openai.com/codex/skills/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Get more completed work out of your Codex subscription. This plugin puts Luna to work on implementation from your design document or work plan, uses Sol for design and Astra for research and review, and cuts unnecessary check-ins with the parent session.
+Subagent Playbook helps Codex pass your original instructions to subagents and check the finished work against your request. Subagents can finish their work without routine check-ins.
 
 The plugin contains one Agent Skill. Use it with individual subagents or an existing workflow.
 
 ---
 
-## Quick Start
+## Quick start
 
-Requires the latest Codex CLI and access to GPT-6.3 Astra, GPT-6.2 Sol, and GPT-6 Luna.
+Use the latest Codex CLI. The default settings require access to GPT-6.3 Astra.
 
-Register the marketplace directly from GitHub:
+Register the marketplace from GitHub.
 
 ```bash
 codex plugin marketplace add shinpr/codex-subagent-playbook
 ```
 
-In Codex, open `/plugins`. Find **Subagent Playbook** in **Codex Subagent Playbook**, install it, and start a new session. You can confirm the installation by opening the skill picker and checking that `subagent-playbook:subagent-delegation` is listed.
+In Codex, open `/plugins` and install **Subagent Playbook** from **Codex Subagent Playbook**. Start a new session and look for `subagent-playbook:subagent-delegation` in the skill picker.
 
-The skill can activate automatically when Codex considers or manages subagents. For a first task, try:
+Codex can select the skill automatically when it considers or manages subagents. If you have a work plan, try this prompt.
 
 ```text
 Use subagents to implement this work plan and review the result.
 ```
 
-To request the skill explicitly, select `subagent-playbook:subagent-delegation` from the skill picker before sending your request.
+You can also select the skill yourself before sending the prompt.
 
 ---
 
-## Model Selection
+## How delegation works
 
-Give Codex your design document or work plan so Luna can handle implementation.
+Small tasks can stay in the main session. When Codex delegates, the parent agent passes along your request and any relevant documents verbatim or by file path. It tells the subagent which decisions to bring back and leaves the details of the work to the subagent.
 
-| Task | Model | Effort |
-|---|---|---|
-| Analysis, research, and direction setting | Astra | medium |
-| Design | Sol | high |
-| Implementation with a design document or work plan | Luna | max |
-| Implementation without either document | Sol | high |
-| Review | Astra | medium |
-| Urgent work, including incident investigation and response | Astra | medium |
+The subagent checks its own work before reporting back. It contacts the parent earlier if it needs help or a decision, or if you ask for an update. You can change direction while it works.
 
-For web UI appearance changes, also supply a UI specification or mockup to use Luna; otherwise, Codex uses Sol high. Urgent work uses Astra medium regardless of task type. Your explicit model choices and existing host or role constraints take precedence over these defaults.
+The parent compares the finished work and verification results with your request, including any later changes. It completes any required review and follows up on unmet requirements. Suggestions for extra work stay outside the task.
 
-<details>
-<summary>Background on the defaults</summary>
+## Model and effort
 
-- [Reasoning Effort Is Not a Quality Setting](https://www.norsica.jp/blog/reasoning-effort-is-not-a-quality-setting) compares design, implementation, and review across several configurations, including Sol high and Luna max.
-- [Astra and Sol in Galley: Evaluation Methods and Results](https://www.norsica.jp/resources/astra-effort-evaluation) compares Astra effort levels with Sol high in analysis, implementation, and code review.
+The default model is GPT-6.3 Astra. Your explicit choices and host or role constraints take precedence.
 
-</details>
+| Assigned work | Reasoning effort |
+|---|---|
+| Implementation and review | low |
+| Analysis, research, direction setting, and design | medium |
+| Urgent work, including incident investigation and response | medium |
 
----
-
-## Fewer Check-ins
-
-Each subagent progress message wakes the parent session to process the update and respond.
-
-With this plugin, subagents work through implementation and verification, contacting the parent when they need a decision or help, or when you request an update. The parent waits for those notifications or the completed result. You can change direction while work is running.
-
-Small tasks can stay in the main session when delegation would add more overhead than value. Before reporting completion, Codex checks the results and carries out any required review.
+If you mark an implementation or review as urgent, Codex uses medium effort. Supplying a design document, work plan, or mockup no longer changes the default.
 
 ---
 
