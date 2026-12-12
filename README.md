@@ -45,9 +45,9 @@ Give Codex your design document or work plan so Luna can handle implementation.
 | Implementation with a design document or work plan | Luna | max |
 | Implementation without either document | Sol | high |
 | Review | Astra | medium |
-| Urgent work, including incident investigation and response | Sol | high |
+| Urgent work, including incident investigation and response | Astra | medium |
 
-For web UI appearance changes, also supply a UI specification or mockup to use Luna; otherwise, Codex uses Sol high. Urgent work uses Sol high regardless of task type. Your explicit model choices and existing host or role constraints take precedence over these defaults.
+For web UI appearance changes, also supply a UI specification or mockup to use Luna; otherwise, Codex uses Sol high. Urgent work uses Astra medium regardless of task type. Your explicit model choices and existing host or role constraints take precedence over these defaults.
 
 <details>
 <summary>Background on the defaults</summary>
